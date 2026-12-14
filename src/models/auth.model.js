@@ -28,13 +28,13 @@ export class AuthModel {
     };
   }
 
-  static async register({ name, username, password, role }) {
+    static async register({ name, username, password }) {
     const hashedPassword = await hashPassword(password);
     return await UserModel.create({
       name,
       username,
       password: hashedPassword,
-      role,
+      role: "MEMBER",
     });
   }
 }
